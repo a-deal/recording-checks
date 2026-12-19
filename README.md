@@ -55,10 +55,11 @@ To reproduce, download any of the `fysical/rollout_s2smoke_*` datasets linked fr
 ## Tests
 
 ```bash
-bash tests/test_checks.sh
+pytest                               # synthetic dataset with planted faults
+RC_REAL_DATA=/path/to/data pytest    # also the real fysical rollouts (see tests/test_real_data.py)
 ```
 
-This builds a small fake dataset with four planted faults (a dark episode, a dropped frame in the joint data, a camera frozen for 10 frames, and an outlier) and confirms that each one is caught with no false fails on the clean episodes.
+The test builds a small synthetic dataset with four planted faults (a dark episode, a dropped frame in the joint data, a camera frozen for 10 frames, and an outlier) and confirms that each one is caught with no false fails on the clean episodes. The real-data test runs the checks on two fysical rollouts (normal and low light) and asserts the results reported above; it is skipped unless the data is downloaded.
 
 ## Status and next
 - **Now:** the checks are written, tested on synthetic data with planted faults, and run on the fysical SO-101 lighting study (above).
